@@ -4,7 +4,9 @@ from src.model import GradingNN
 import joblib
 import torch
 
-# Load model & scaler
+# Load the trained model & scaler.
+# grading_model2.pth is the full model object used for the reported results.
+# (Training in src/model.py saves weights only, to grading_model.pth.)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 trained_model = torch.load("model/grading_model2.pth", map_location=device, weights_only=False)
 trained_model.eval()
